@@ -39,13 +39,7 @@
         </div>
     </div>
     <div class="row center-row teams-section ">
-        <% @cores.each do |member| %>
-        <div class="team-member-container team-link ">
-          <div class="team-underline">
-            <a target="_blank" href="<%= member[:link] %>"><%= image_tag member[:img], class: "about-contributor-image" %><p class="team-footer "><%= member[:name] %></p></a>
-          </div>
-        </div>
-        <% end %>
+        <%= render(TeamSectionCard::TeamSectionCardComponent.with_collection(@cores, footer_class: "team-footer ")) %>
         <br><br>
     </div>
   </div>
@@ -59,13 +53,9 @@
         </div>
     </div>
     <div class="row center-row teams-section">
-        <% @mentors.each do |member| %>
-        <div class="team-member-container team-link">
-          <div class="team-underline">
-            <a target="_blank" href="<%= member[:link] %>"><%= image_tag member[:img], class: "about-contributor-image" %><p class="team-footer"><%= member[:name] %></p></a>
-          </div>
-        </div>
-        <% end %>
+        <%= render(TeamSectionCard::TeamSectionCardComponent.with_collection(
+              @mentors, card_class: "team-member-container team-link"
+            )) %>
         <br><br>
     </div>
   </div>
@@ -80,13 +70,9 @@
         </div>
     </div>
     <div class="row center-row teams-section">
-        <% @issues_triaging.each do |member| %>
-        <div class="team-member-container team-link">
-          <div class="team-underline">
-            <a target="_blank" href="<%= member[:link] %>"><%= image_tag member[:img],alt: "User Image", class: "about-contributor-image" %><p class="team-footer"><%= member[:name] %></p></a>
-          </div>
-        </div>
-        <% end %>
+        <%= render(TeamSectionCard::TeamSectionCardComponent.with_collection(
+              @issues_triaging, card_class: "team-member-container team-link", image_alt: "User Image"
+            )) %>
         <br><br>
     </div>
   </div>
@@ -101,13 +87,10 @@
         </div>
     </div>
     <div class="row center-row teams-section">
-        <% @alumni.each do |member| %>
-        <div class="team-member-container team-link">
-          <div class="team-underline">
-            <a target="_blank" href="<%= member[:link] %>"><%= image_tag member[:img], class: "about-contributor-image " %><p class="team-footer underline"><%= member[:name] %></p></a>
-          </div>
-        </div>
-        <% end %>
+        <%= render(TeamSectionCard::TeamSectionCardComponent.with_collection(
+              @alumni, card_class: "team-member-container team-link", footer_class: "team-footer underline",
+              image_class: "about-contributor-image "
+            )) %>
         <br><br>
     </div>
   </div>
